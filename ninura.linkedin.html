@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ninura Kanakaratne , LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B0F1A;
+  --ink2: #1E2535;
+  --blue: #1A4FD6;
+  --blue-mid: #2563EB;
+  --blue-light: #3B82F6;
+  --blue-pale: #EFF6FF;
+  --blue-pale2: #DBEAFE;
+  --slate: #64748B;
+  --slate-light: #94A3B8;
+  --rule: #E2E8F0;
+  --bg: #F8FAFD;
+  --white: #FFFFFF;
+  --red-bg: #FEF2F2;
+  --red: #991B1B;
+  --red-mid: #DC2626;
+  --green-bg: #F0FDF4;
+  --green: #166534;
+  --green-mid: #16A34A;
+  --amber-bg: #FFFBEB;
+  --amber: #92400E;
+  --amber-mid: #D97706;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 40px 100px; }
+
+.cover {
+  background: var(--ink);
+  color: white;
+  padding: 72px 64px 56px;
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(37,99,235,0.22) 0%, transparent 65%),
+              radial-gradient(ellipse at 15% 80%, rgba(26,79,214,0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.cover-inner { position: relative; z-index: 1; }
+.cover-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--blue-light); text-transform: uppercase; margin-bottom: 18px; }
+.cover-name { font-family: var(--serif); font-size: 52px; line-height: 1.06; color: white; margin-bottom: 16px; }
+.cover-positioning { font-size: 16px; color: rgba(255,255,255,0.58); font-weight: 300; line-height: 1.7; margin-bottom: 40px; max-width: 580px; }
+.cover-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82); padding: 5px 16px; border-radius: 100px; font-size: 11.5px; font-weight: 500; }
+.chip.primary { background: var(--blue-mid); border-color: var(--blue-mid); color: white; }
+.cover-meta { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+
+.section { padding: 64px 0 0; }
+.section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--blue-mid); text-transform: uppercase; margin-bottom: 6px; }
+.section-title { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 8px; }
+.rule { height: 1px; background: var(--rule); margin: 20px 0 28px; }
+
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+.card-accent { border-left: 3px solid var(--blue-mid); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+.copy-block { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); border-radius: 0 6px 6px 0; padding: 18px 22px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 12px; color: var(--ink2); }
+.copy-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+
+.callout { border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
+.callout.green { background: var(--green-bg); border-left: 3px solid var(--green-mid); color: var(--green); }
+.callout.amber { background: var(--amber-bg); border-left: 3px solid var(--amber-mid); color: var(--amber); }
+.callout.red { background: var(--red-bg); border-left: 3px solid var(--red-mid); color: var(--red); }
+.callout.blue { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); color: var(--ink2); }
+
+.score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.score-label { font-size: 13px; color: var(--ink2); flex: 1; }
+.score-bar-wrap { width: 100px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 3px; }
+.score-bad { background: var(--red-mid); }
+.score-mid { background: var(--amber-mid); }
+.score-ok { background: var(--blue-mid); }
+.score-val { font-size: 13px; font-weight: 600; width: 34px; text-align: right; }
+
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.skill-pill { padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; }
+.skill-pill.top { background: var(--blue-mid); color: white; font-size: 13px; padding: 7px 18px; }
+.skill-pill.regular { background: var(--blue-pale2); color: var(--blue); border: 1px solid var(--blue-pale); }
+.skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 16px 0 10px; }
+
+.post-carousel { position: relative; }
+.post-slide { display: none; }
+.post-slide.active { display: block; }
+.post-card { background: white; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+.post-header { background: var(--bg); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+.post-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-mid); color: white; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.post-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.post-tagline { font-size: 11.5px; color: var(--slate); margin-top: 1px; }
+.post-day-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); background: var(--blue-pale2); border-radius: 100px; padding: 4px 12px; margin-left: auto; white-space: nowrap; }
+.post-body { padding: 20px 22px; font-size: 13px; line-height: 1.85; color: var(--ink2); white-space: pre-wrap; }
+.post-footer { padding: 12px 20px; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; background: var(--bg); }
+.copy-btn { font-size: 11.5px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--blue-pale); border-radius: 6px; padding: 6px 14px; cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s; }
+.copy-btn:hover { background: var(--blue-pale2); }
+.copy-btn.copied { color: var(--green); border-color: var(--green-mid); background: var(--green-bg); }
+.post-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.post-nav-btn { font-size: 12px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--rule); border-radius: 6px; padding: 7px 18px; cursor: pointer; transition: background 0.15s; }
+.post-nav-btn:hover { background: var(--blue-pale); }
+.post-nav-btn:disabled { color: var(--slate-light); border-color: var(--rule); cursor: not-allowed; background: white; }
+.post-dots { display: flex; gap: 6px; align-items: center; }
+.post-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); transition: background 0.2s; }
+.post-dot.active { background: var(--blue-mid); }
+
+.company-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; margin-bottom: 14px; }
+.company-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.company-type { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.company-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.company-role-tag { background: var(--blue-pale2); color: var(--blue); border-radius: 4px; padding: 3px 10px; font-size: 11.5px; font-weight: 500; }
+.company-find { font-size: 12px; color: var(--slate); margin-bottom: 8px; }
+
+.checklist-group { margin-bottom: 24px; }
+.checklist-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.checklist-item:last-child { border-bottom: none; }
+.check-box { width: 17px; height: 17px; border: 2px solid var(--rule); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+
+ul.play-list { padding-left: 20px; margin: 10px 0; }
+ul.play-list li { font-size: 13px; line-height: 1.65; margin-bottom: 6px; color: var(--ink2); }
+.tools-line { font-size: 12px; color: var(--slate); font-style: italic; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+.headline-before { background: var(--red-bg); border: 1px solid #FECACA; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--red); margin-bottom: 6px; }
+.headline-after { background: var(--green-bg); border: 1px solid #BBF7D0; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--green); margin-bottom: 6px; font-weight: 600; }
+
+.struct-note { font-size: 12px; color: var(--slate); margin-bottom: 20px; font-style: italic; }
+
+.lang-title { font-family: var(--serif); font-size: 20px; color: var(--ink); margin-bottom: 4px; }
+.lang-level { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 10px; }
+.lang-body { font-size: 12.5px; color: var(--slate); line-height: 1.6; }
+
+.reco-name { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); margin-bottom: 10px; }
+
+@media (max-width: 700px) {
+  .three-col, .two-col { grid-template-columns: 1fr; }
+  .cover { padding: 48px 28px 40px; }
+  .cover-name { font-size: 36px; }
+  .container { padding: 0 20px 80px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-kicker">LinkedIn Rebuild Playbook</div>
+    <div class="cover-name">Ninura Kanakaratne</div>
+    <div class="cover-positioning">A network specialist who also builds the security and automation layer most network administrators only configure. CCNA and CyberOps certified, enterprise FortiGate and SD-WAN experience, and hands-on encrypted systems work most graduates never attempt.</div>
+    <div class="cover-chips">
+      <span class="chip primary">Network Administrator</span>
+      <span class="chip primary">Network Analyst</span>
+      <span class="chip">Melbourne, VIC</span>
+      <span class="chip">Full Work Rights, 485 Visa</span>
+    </div>
+    <div class="cover-meta">Prepared July 2026 · Confidential · Ark Abroad</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 01 -->
+  <div class="section">
+    <div class="section-num">Section 01</div>
+    <div class="section-title">Where You Are Right Now</div>
+    <div class="rule"></div>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="card-label">Profile Score</div>
+        <div class="score-row"><div class="score-label">Headline</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:20%"></div></div><div class="score-val">2/10</div></div>
+        <div class="score-row"><div class="score-label">About</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:10%"></div></div><div class="score-val">1/10</div></div>
+        <div class="score-row"><div class="score-label">Experience</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:30%"></div></div><div class="score-val">3/10</div></div>
+        <div class="score-row"><div class="score-label">Skills</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:40%"></div></div><div class="score-val">4/10</div></div>
+        <div class="score-row"><div class="score-label">Visibility</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:10%"></div></div><div class="score-val">1/10</div></div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Is Costing You Interviews</div>
+        <ul class="play-list">
+          <li>Self-rated profile score sits at 1 out of 10</li>
+          <li>Headline likely reads as generic IT support</li>
+          <li>McDonald's shift work dominates visible experience</li>
+          <li>Enterprise firewall internship buried or missing</li>
+          <li>Zero content, zero visibility with recruiters</li>
+          <li>Security and embedded projects invisible</li>
+          <li>Interview confidence sits at 3 out of 10</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">What Is Working</div>
+        <ul class="play-list">
+          <li>Genuine enterprise internship: FortiGate and SD-WAN</li>
+          <li>Master's built for the exact target role</li>
+          <li>CCNA and CyberOps certified pre-role</li>
+          <li>Full Work Rights, no sponsorship barrier</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:13px; color:var(--ink2); font-weight:600;">The profile buries a real enterprise networking background under a survival job with no visible proof of technical depth.</p>
+  </div>
+
+  <!-- SECTION 02 -->
+  <div class="section">
+    <div class="section-num">Section 02</div>
+    <div class="section-title">Profile Foundations</div>
+    <div class="rule"></div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-label">Photo</div>
+        <ul class="play-list">
+          <li>Plain, light background, no distractions</li>
+          <li>Face fills the frame, business casual</li>
+          <li>Natural light, shot at 800x800px</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">Banner</div>
+        <p style="font-size:13px;">Canva, dark navy background, 1584x396px. Text: "Network Administrator &amp; Analyst | CCNA, CyberOps Certified | Melbourne, VIC"</p>
+      </div>
+      <div class="card">
+        <div class="card-label">URL</div>
+        <p style="font-size:13px;">Current: linkedin.com/in/ninura-kanakaratne</p>
+        <p style="font-size:13px; margin-top:6px;">This is already clean and readable. No change needed, keep it as is.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Open to Work</div>
+        <p style="font-size:13px;">Recruiters Only. Network Administrator, Network Analyst, Network Support Engineer, IT Support Analyst, NOC Analyst, Junior Network Engineer. Melbourne. On-site and Hybrid. Immediately available.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 03 -->
+  <div class="section">
+    <div class="section-num">Section 03</div>
+    <div class="section-title">Headline</div>
+    <div class="rule"></div>
+
+    <div class="copy-label">Paste Into LinkedIn , Primary</div>
+    <div class="copy-block">Network Administrator | Network Analyst | MSc Network Systems, Swinburne | CCNA &amp; CyberOps | FortiGate, SD-WAN, Active Directory | Melbourne | Full Work Rights</div>
+    <p class="struct-note">Leads with the exact job titles being targeted, backed immediately by the Master's and certifications that make the title credible to an ATS and a recruiter scanning fast.</p>
+
+    <div class="copy-label">Paste Into LinkedIn , Alternate</div>
+    <div class="copy-block">I build the security and automation layer most network techs only configure. CCNA &amp; CyberOps certified. Enterprise FortiGate and SD-WAN experience. Melbourne.</div>
+    <p class="struct-note">Opens with the differentiator instead of the job title, for recruiters and hiring managers who skim past standard titles all day.</p>
+  </div>
+
+  <!-- SECTION 04 -->
+  <div class="section">
+    <div class="section-num">Section 04</div>
+    <div class="section-title">About Section</div>
+    <div class="rule"></div>
+
+    <div class="copy-label">Paste Into LinkedIn , About</div>
+    <div class="copy-block">Most networking graduates finish their degree having only touched routing tables and switch configs in a lab. I spent my final year building an encrypted mesh network on hardware with barely enough memory to hold the code.
+
+During an internship with a major telecom carrier in Colombo, I configured FortiGate firewalls and supported SD-WAN rollouts across multi-site enterprise environments, then ran root cause analysis on the incidents that came in after.
+
+Outside of that, I built a Python threat scoring tool that maps real APT groups to MITRE ATT&amp;CK techniques, and designed the relay and duplicate-suppression logic behind that mining safety network from scratch.
+
+What I bring:
+
+Enterprise networking fundamentals: FortiGate firewalls, SD-WAN, routing and switching, Active Directory, SQL.
+
+The instinct to build the security and automation layer most network techs only configure, not just maintain.
+
+The habit of taking a messy, unclear problem and turning it into a plan the whole team can work from.
+
+Comfortable across Windows and Linux, which matters in support and NOC environments that are rarely single-OS.
+
+Looking for Network Administrator and Network Analyst roles in Melbourne. Full Work Rights on a 485 visa.
+
+Ninura.kanakaratne@pm.me
++61 415 866 386</div>
+  </div>
+
+  <!-- SECTION 05 -->
+  <div class="section">
+    <div class="section-num">Section 05</div>
+    <div class="section-title">Experience</div>
+    <div class="rule"></div>
+
+    <div class="card card-accent">
+      <div class="card-title">Network and Security Engineer (Internship)</div>
+      <div class="card-sub">Dialog Axiata · Colombo, Sri Lanka · Nov 2022 - May 2023</div>
+      <p style="font-size:13px; color:var(--ink2); margin-bottom:12px;">Dialog Axiata is Sri Lanka's largest telecom operator, running enterprise network and security services for major business clients.</p>
+      <ul class="play-list">
+        <li>Configured FortiGate next-generation firewalls, applying security policies and access control rules for enterprise clients</li>
+        <li>Supported SD-WAN rollouts across multi-site environments, handling configuration and connectivity testing</li>
+        <li>Investigated recurring network incidents through root cause analysis and documented findings to prevent repeat disruptions</li>
+        <li>Worked directly with enterprise clients and systems integrator partners to deliver secure connectivity solutions</li>
+      </ul>
+      <div class="tools-line">FortiGate, SD-WAN, routing and switching, root cause analysis</div>
+    </div>
+
+    <div class="card card-accent">
+      <div class="card-title">Shift Operations Lead</div>
+      <div class="card-sub">McDonald's · Scoresby, VIC · Sep 2023 - Present</div>
+      <div class="callout amber">Retitled from Shift Manager to reflect the operational leadership and problem-solving this role actually involves.</div>
+      <p style="font-size:13px; color:var(--ink2); margin-bottom:12px;">Held full time throughout her Master's, running shift operations in a high-volume, fast-paced environment.</p>
+      <ul class="play-list">
+        <li>Led shift teams through high-volume periods, coordinating staffing and workflow under time pressure</li>
+        <li>Resolved live customer and order escalations on the spot, keeping service standards intact</li>
+        <li>Completed Shift Management training covering leadership, rostering, and workplace safety</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 06 -->
+  <div class="section">
+    <div class="section-num">Section 06</div>
+    <div class="section-title">Education and Certifications</div>
+    <div class="rule"></div>
+
+    <div class="card">
+      <div class="card-title">Master of Science, Network Systems</div>
+      <div class="card-sub">Swinburne University of Technology, Melbourne · Aug 2025</div>
+      <p style="font-size:13px; color:var(--ink2);">Covered enterprise network design, security architecture, and systems engineering at postgraduate level. Directly built the technical foundation for network administrator and network analyst roles.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Bachelor of Science, Computer Systems and Networking</div>
+      <div class="card-sub">Curtin University · Feb 2023</div>
+      <p style="font-size:13px; color:var(--ink2);">Covered core networking, systems, and software fundamentals. Gave the technical base her Master's later specialised into security and enterprise networking.</p>
+    </div>
+
+    <div class="card-label" style="margin-top:24px;">Certifications</div>
+    <div class="card">
+      <ul class="play-list">
+        <li>Cisco Certified Network Associate (CCNA v7) , Routing &amp; Switching, Security &amp; Wireless</li>
+        <li>Cisco CyberOps Associate</li>
+        <li>Cisco Network Security 1.0</li>
+        <li>British Computer Society (BCS) , Certificate in IT</li>
+        <li>MS-900: Microsoft 365 Fundamentals , currently in progress</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 07 -->
+  <div class="section">
+    <div class="section-num">Section 07</div>
+    <div class="section-title">Skills</div>
+    <div class="rule"></div>
+
+    <div class="skill-pills">
+      <span class="skill-pill top">Routing &amp; Switching</span>
+      <span class="skill-pill top">FortiGate Firewalls</span>
+      <span class="skill-pill top">SD-WAN</span>
+      <span class="skill-pill top">Active Directory</span>
+      <span class="skill-pill top">CCNA</span>
+    </div>
+
+    <div class="skill-group-label">Technical</div>
+    <div class="skill-pills">
+      <span class="skill-pill regular">VXLAN/GRE Tunneling</span>
+      <span class="skill-pill regular">SQL</span>
+      <span class="skill-pill regular">Python</span>
+      <span class="skill-pill regular">TCP/IP</span>
+      <span class="skill-pill regular">Access Control Rules</span>
+      <span class="skill-pill regular">Network Security</span>
+      <span class="skill-pill regular">Windows Server</span>
+      <span class="skill-pill regular">Linux</span>
+    </div>
+
+    <div class="skill-group-label">Domain</div>
+    <div class="skill-pills">
+      <span class="skill-pill regular">Enterprise Networking</span>
+      <span class="skill-pill regular">Threat Intelligence</span>
+      <span class="skill-pill regular">MITRE ATT&amp;CK</span>
+      <span class="skill-pill regular">Incident Response</span>
+      <span class="skill-pill regular">Systems Administration</span>
+    </div>
+
+    <div class="skill-group-label">Methodology</div>
+    <div class="skill-pills">
+      <span class="skill-pill regular">Root Cause Analysis</span>
+      <span class="skill-pill regular">Stakeholder Engagement</span>
+      <span class="skill-pill regular">Requirement Gathering</span>
+      <span class="skill-pill regular">Documentation</span>
+      <span class="skill-pill regular">Cross-team Collaboration</span>
+    </div>
+
+    <div class="two-col" style="margin-top:24px;">
+      <div class="card">
+        <div class="lang-title">English</div>
+        <div class="lang-level">Full Professional</div>
+        <div class="lang-body">Completed both her undergraduate and postgraduate degrees in English, including a Master's in Australia. Reads as native fluency to Melbourne recruiters and hiring managers.</div>
+      </div>
+      <div class="card">
+        <div class="lang-title">Sinhala</div>
+        <div class="lang-level">Native</div>
+        <div class="lang-body">Useful for engaging with Sri Lankan clients, colleagues, and community networks across Melbourne's IT and telecommunications sector.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 08 -->
+  <div class="section">
+    <div class="section-num">Section 08</div>
+    <div class="section-title">Featured and Content</div>
+    <div class="rule"></div>
+
+    <div class="card-label">Featured Pins</div>
+    <div class="card">
+      <ul class="play-list">
+        <li>Pin 1: First LinkedIn post (Day 1, professional insight)</li>
+        <li>Pin 2: Master of Science, Network Systems, Swinburne University of Technology</li>
+        <li>Pin 3: LoRa-Based Mining Safety System project report</li>
+      </ul>
+    </div>
+
+    <div class="card-label" style="margin-top:24px;">Content , Three Posts, Ten Days</div>
+
+    <div class="post-carousel">
+      <div class="post-slides">
+        <div class="post-slide active">
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-avatar">NK</div>
+              <div>
+                <div class="post-name">Ninura Kanakaratne</div>
+                <div class="post-tagline">Network Administrator | Network Analyst</div>
+              </div>
+              <div class="post-day-pill">Day 1</div>
+            </div>
+            <div class="post-body">Most networking grads finish their degree having only touched routing tables and switch configs in a lab.
+
+I spent months building something else entirely: an encrypted mesh network on hardware barely powerful enough to run it.
+
+Every message carried a sender ID, a receiver ID, and content, wrapped in a stream cipher, running on an Arduino with a fraction of the memory a laptop has.
+
+The hard part wasn't the encryption. It was stopping a device from endlessly rebroadcasting its own messages back into the network.
+
+That's the part of networking nobody teaches: what happens when the system you built has to survive contact with reality.
+
+If you've built something under real hardware constraints, what did it teach you that the coursework didn't?</div>
+            <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+          </div>
+        </div>
+
+        <div class="post-slide">
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-avatar">NK</div>
+              <div>
+                <div class="post-name">Ninura Kanakaratne</div>
+                <div class="post-tagline">Network Administrator | Network Analyst</div>
+              </div>
+              <div class="post-day-pill">Day 5</div>
+            </div>
+            <div class="post-body">Two years ago I was configuring FortiGate firewalls for enterprise clients in Colombo.
+
+Right now I'm running shift teams through the Friday night rush at a McDonald's in Melbourne.
+
+Different rooms, same skill: something breaks, people are watching, and you don't get time to think it through slowly.
+
+One week I caught myself running root cause analysis on a broken system, except the system was a fryer, not a firewall.
+
+Same instinct though. Isolate the variable. Fix the immediate problem. Document it so it doesn't happen again.
+
+Nobody told me moving countries would mean starting my technical career from behind a fast food counter.
+
+Has a "survival job" ever taught you something your degree didn't?</div>
+            <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+          </div>
+        </div>
+
+        <div class="post-slide">
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-avatar">NK</div>
+              <div>
+                <div class="post-name">Ninura Kanakaratne</div>
+                <div class="post-tagline">Network Administrator | Network Analyst</div>
+              </div>
+              <div class="post-day-pill">Day 10</div>
+            </div>
+            <div class="post-body">Australia needs 312,000 more tech workers by 2030. The country produces about 7,000 IT graduates a year.
+
+Meanwhile, network administrator just came off the national skills shortage list in most states.
+
+Two things can be true at once. There's a huge structural gap in tech, and a specific entry-level title can still look "solved" on paper.
+
+What that tells me: the opportunity isn't in the job title anymore. It's in what you can actually do once you're in the room.
+
+I'd rather be the person who can configure the firewall, write the Python behind the threat data, and explain both to someone who isn't technical, than the person who only ticks one box on a job description.
+
+Where do you think the real gap is right now: too few candidates, or too many candidates for the wrong skill set?</div>
+            <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="post-nav">
+        <button class="post-nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+        <div class="post-dots">
+          <div class="post-dot active" id="dot-0"></div>
+          <div class="post-dot" id="dot-1"></div>
+          <div class="post-dot" id="dot-2"></div>
+        </div>
+        <button class="post-nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+      </div>
+    </div>
+    <p style="font-size:13px; color:var(--ink2); margin-top:20px;">After Day 10, shift to maintenance mode. Post twice a week. Engage with industry posts daily. That is all.</p>
+  </div>
+
+  <!-- SECTION 09 -->
+  <div class="section">
+    <div class="section-num">Section 09</div>
+    <div class="section-title">Who to Find and What to Say</div>
+    <div class="rule"></div>
+
+    <div class="copy-label">Connection Note Template</div>
+    <div class="copy-block">Hi [Name], I'm completing my Master's in Network Systems at Swinburne and bring enterprise FortiGate and SD-WAN experience from a telecom internship. Would love to connect and learn about network support roles at [Company].</div>
+
+    <div class="copy-label" style="margin-top:16px;">LinkedIn Search String</div>
+    <div class="copy-block">"Network Administrator" OR "Network Support Engineer" OR "NOC Analyst" Melbourne</div>
+
+    <div class="card-label" style="margin-top:24px;">Companies to Target</div>
+
+    <div class="company-card">
+      <div class="company-name">Telstra</div>
+      <div class="company-type">National telecommunications carrier</div>
+      <div class="company-roles"><span class="company-role-tag">Network Administrator</span><span class="company-role-tag">NOC Analyst</span></div>
+      <div class="company-find">Find: Network Operations Manager, Team Lead Network Support</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Optus</div>
+      <div class="company-type">National telecommunications carrier</div>
+      <div class="company-roles"><span class="company-role-tag">Network Support Engineer</span><span class="company-role-tag">Field Network Technician</span></div>
+      <div class="company-find">Find: Network Operations Lead, IT Talent Acquisition Partner</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">NEXTDC</div>
+      <div class="company-type">Data centre operator</div>
+      <div class="company-roles"><span class="company-role-tag">Network Operations Technician</span><span class="company-role-tag">Data Centre Network Support</span></div>
+      <div class="company-find">Find: NOC Manager, Data Centre Operations Lead</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Data#3</div>
+      <div class="company-type">IT services and managed services provider</div>
+      <div class="company-roles"><span class="company-role-tag">Network Administrator</span><span class="company-role-tag">Systems Support Engineer</span></div>
+      <div class="company-find">Find: Managed Services Team Lead, Technical Recruiter</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">DXC Technology</div>
+      <div class="company-type">Global IT infrastructure and services provider</div>
+      <div class="company-roles"><span class="company-role-tag">Network Support Analyst</span><span class="company-role-tag">Infrastructure Engineer</span></div>
+      <div class="company-find">Find: Infrastructure Delivery Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">CyberCX</div>
+      <div class="company-type">Australian cyber security services group</div>
+      <div class="company-roles"><span class="company-role-tag">SOC Analyst</span><span class="company-role-tag">Network Security Engineer</span></div>
+      <div class="company-find">Find: SOC Team Lead, Talent Acquisition (Cyber)</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Interactive Pty Ltd</div>
+      <div class="company-type">Melbourne-based managed services and data centre provider</div>
+      <div class="company-roles"><span class="company-role-tag">Network Administrator</span><span class="company-role-tag">Managed Services Engineer</span></div>
+      <div class="company-find">Find: Service Delivery Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Fujitsu Australia</div>
+      <div class="company-type">Global IT services provider</div>
+      <div class="company-roles"><span class="company-role-tag">Network Support Engineer</span><span class="company-role-tag">Infrastructure Analyst</span></div>
+      <div class="company-find">Find: Infrastructure Team Lead</div>
+    </div>
+  </div>
+
+  <!-- SECTION 10 -->
+  <div class="section">
+    <div class="section-num">Section 10</div>
+    <div class="section-title">In Order. Don't Jump Ahead.</div>
+    <div class="rule"></div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 1 Foundations</div>
+      <div class="checklist-item"><div class="check-box"></div>Update profile photo</div>
+      <div class="checklist-item"><div class="check-box"></div>Update banner with the personalised text above</div>
+      <div class="checklist-item"><div class="check-box"></div>Confirm profile URL</div>
+      <div class="checklist-item"><div class="check-box"></div>Set Open to Work to Recruiters Only</div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 1 to 2 Copy</div>
+      <div class="checklist-item"><div class="check-box"></div>Paste new headline</div>
+      <div class="checklist-item"><div class="check-box"></div>Paste new About section</div>
+      <div class="checklist-item"><div class="check-box"></div>Update Experience: Dialog Axiata and Shift Operations Lead</div>
+      <div class="checklist-item"><div class="check-box"></div>Update Education and Certifications</div>
+      <div class="checklist-item"><div class="check-box"></div>Update Skills with the pill groups above</div>
+      <div class="checklist-item"><div class="check-box"></div>Add English and Sinhala to Languages</div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 1 Content</div>
+      <div class="checklist-item"><div class="check-box"></div>Pin the three Featured items</div>
+      <div class="checklist-item"><div class="check-box"></div>Publish Post 1</div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 3 Outreach</div>
+      <div class="checklist-item"><div class="check-box"></div>Send 5 connection requests using the template</div>
+      <div class="checklist-item"><div class="check-box"></div>Engage with 2 industry posts</div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Day 5 and Day 10</div>
+      <div class="checklist-item"><div class="check-box"></div>Publish Post 2 on Day 5</div>
+      <div class="checklist-item"><div class="check-box"></div>Publish Post 3 on Day 10</div>
+      <div class="checklist-item"><div class="check-box"></div>Continue outreach, 5 connections every few days</div>
+    </div>
+
+    <p style="font-size:13px; color:var(--ink2); margin-top:8px;">This won't change that network administrator has moved back into balance on the shortage list. What it does is put you in front of the roles that value someone who understands the firewall, the code behind it, and the person on the other end of a support call. Expect this to shift how recruiters respond within a few weeks, not overnight.</p>
+
+    <div class="two-col" style="margin-top:28px;">
+      <div class="card">
+        <div class="reco-name">Priority 1</div>
+        <p style="font-size:13px; margin-bottom:10px;">Ask a senior engineer from the Dialog Axiata internship for a recommendation.</p>
+        <div class="copy-block" style="font-size:12.5px;">Hi, I hope you're doing well. I'm rebuilding my LinkedIn profile as I look for network administrator roles in Melbourne, and I'd really value a short recommendation covering the FortiGate and SD-WAN work I did during my internship. Would you be open to writing a few lines?</div>
+      </div>
+      <div class="card">
+        <div class="reco-name">Priority 2</div>
+        <p style="font-size:13px; margin-bottom:10px;">Ask her Technology Design Project supervisor at Swinburne for a recommendation.</p>
+        <div class="copy-block" style="font-size:12.5px;">Hi, I'm updating my LinkedIn as I move into network administrator roles here in Melbourne. Would you be able to write a short recommendation covering my work on the LoRa mining safety project, especially the message relay and encryption design? I'd really appreciate it.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.post-slide');
+const dots = document.querySelectorAll('.post-dot');
+const total = slides.length;
+
+function changeSlide(dir) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = Math.max(0, Math.min(total - 1, current + dir));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.closest('.post-card').querySelector('.post-body');
+    navigator.clipboard.writeText(body.innerText).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy post'; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
